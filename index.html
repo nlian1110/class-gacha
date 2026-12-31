@@ -69,6 +69,19 @@ body{background:linear-gradient(160deg,#ffffff 20%,#fff7fa 80%,#f3fcfb)}
 .edit-row .mini-ball.character-badge{width:37px;height:37px}
 .winner span.character-badge{width:76px;height:76px}
 @media(max-width:760px){.winner span.character-badge{width:62px;height:62px}.edit-row .mini-ball.character-badge{width:28px;height:28px}}
+</style><style>
+/* Match the list to the real panel height, not a fixed 235px viewport. */
+@media(min-width:681px){
+  .side{min-height:0;contain:size}
+  .side>.panel:not(.remaining){flex:none}
+  .remaining{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden}
+  .remaining h2{flex:none}
+  #inventory{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+}
+@media(max-width:680px){
+  .remaining{min-height:0;flex:none}
+  #inventory{max-height:min(60vh,560px);overflow-y:auto;overscroll-behavior:contain}
+}
 </style><main class="layout">
 <section class="stage"><div class="stage-head"><div class="live"><i></i> 추첨 진행</div><div class="counter">남은 공 <b id="ballCount">0</b>개<small id="visibleCount"></small></div></div><div class="machine"><canvas id="machine" width="760" height="650" aria-label="공이 움직이는 캡슐 뽑기 기계"></canvas><div id="countdown" class="countdown"></div></div><div class="pick"><label for="amount">뽑기 횟수</label><button class="btn" id="minus" aria-label="한 개 줄이기">−</button><input id="amount" type="number" inputmode="numeric" min="1" max="2000" step="1" value="1"><button class="btn" id="plus" aria-label="한 개 늘리기">+</button></div><div class="result" id="result" aria-live="polite">뽑을 공의 개수를 정해 주세요.</div><button class="drawbtn" id="drawBtn">추첨 시작</button><button class="btn" id="skipBtn" hidden style="margin-top:12px">남은 결과 바로 보기</button><div class="stage-note" id="status">추첨을 시작하세요.</div></section>
 <aside class="side"><section class="panel remaining"><h2>남은 항목 <small id="inventoryTotal"></small></h2><div class="scroll" id="inventory"></div></section><section class="panel"><h2>당첨 기록 <small id="historyTotal"></small></h2><div class="history" id="history"></div><button class="btn" id="recordBtn" style="width:100%;margin-top:10px;padding:9px">전체 기록 보기</button></section></aside>
